@@ -78,7 +78,7 @@ UML class diagram
 
 ### 7. UML class diagram
 
-![Core classes and selected members. Full-resolution diagram is included separately.](UML-Diagram.png)
+![Core classes and selected members. Full-resolution diagram is included separately.]([![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/kage-damn/buklat-aklat?utm_source=readme&utm_medium=badge))
 
 Student and Librarian inherit from User. Library stores arrays of books, students, librarians, and loan records. Student and Librarian delegate operations to Library. BorrowRecord links to Book and Student using string IDs, not object fields.
 
