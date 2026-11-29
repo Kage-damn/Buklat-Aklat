@@ -33,7 +33,7 @@ Folder structure, requirements, and run instructions
 
 ```text
 Buklat-Aklat/
-|-- src/
+|-- source/
 |   |-- Main.java              # Entry point and console flows
 |   |-- Library.java           # Storage and borrowing rules
 |   |-- User.java              # Abstract base class
@@ -43,6 +43,7 @@ Buklat-Aklat/
 |   |-- BorrowRecord.java      # Loan dates and status
 |   |-- LibraryException.java  # Business-rule errors
 |   `-- Menu.java              # Greeting only
+|-- class/                     # Compiled Java class files
 |-- docs/                      # Documentation and UML
 |-- screenshots/               # Program output images
 `-- README.md
@@ -51,26 +52,31 @@ Buklat-Aklat/
 ### 5. Requirements and technologies
 - Java Development Kit: JDK 11 or later recommended; compilation and execution verified using OpenJDK 11.
 - Terminal or a Java IDE. No external application libraries are required.
-- Java standard APIs: Scanner for input; LocalDate, DateTimeFormatter, and ChronoUnit for date handling. Data is stored in arrays, not a database.
+- Java standard APIs: Scanner for input; LocalDate, DateTimeFormatter, and ChronoUnit for date handling.
+- No external libraries or database services are required.
 
 ### 6. How to run the program
 
 Open a terminal in the project root, then compile and run:
 
 ```text
-mkdir out
-javac -d out src/*.java
-java -cp out Main
+javac -d class source/*.java
+java -cp class Main
 ```
 
-Skip mkdir if out exists. On Windows Command Prompt, use src\*.java if needed. In an IDE, run Main.main(), not Menu.main().
+On Windows, open Command Prompt in the project folder and use the commands below.
+
+Run `source/Main.java` as the entry point. The separate [Menu.java](./source/Menu.java) only prints a greeting and does not run the library application.
+
+Skip the `javac` step if the classes are already compiled. Create `class` if it does not exist. In an IDE, run `source/Main.java`, not `source/Menu.java`.
 
 | Demo role | Username / password |
 | --- | --- |
 | Librarian | admin / admin123 |
 | Student | juan / pass123 |
 
-To try it: log in as juan, borrow B-001, view due information, and return it. Log out, then log in as admin to inspect the records. All changes are lost when the program exits.
+To try it: log in as juan, borrow B-001, view due information, and return it. Log out, then log in as admin to inspect the records. Books, accounts, and borrow records are stored only while the program runs.
+
 
 ## SYSTEM DESIGN
 

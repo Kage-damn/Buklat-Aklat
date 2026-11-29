@@ -2,25 +2,34 @@ import java.util.Scanner;
 
 public class Main {
     private static final Scanner in = new Scanner(System.in);
-    private static final Library library = new Library();
+    private static Library library;
+    private static boolean inputEnded;
 
     public static void main(String[] args) {
+        try {
+            library = new Library();
+        } catch (LibraryException e) {
+            System.out.println("Could not initialize the library.");
+            return;
+        }
         seedData();
         boolean running = true;
-        while (running) {
+        while (running && !inputEnded) {
             System.out.println("\n=================================");
             System.out.println("          BUKLAT-AKLAT           ");
             System.out.println("=================================");
             System.out.println("1. Student login");
             System.out.println("2. Librarian login");
-            System.out.println("3. Librarian sign up");
-            System.out.println("4. Exit");
+            System.out.println("3. Student sign up");
+            System.out.println("4. Librarian sign up");
+            System.out.println("5. Exit");
             switch (readInt("Choose: ")) {
                 case 1: loginFlow("Student"); break;
                 case 2: loginFlow("Librarian"); break;
-                case 3: librarianSignUp(); break;
-                case 4: running = false; break;
-                default: System.out.println("Invalid choice. Please pick 1-4.");
+                case 3: studentSignUp(); break;
+                case 4: librarianSignUp(); break;
+                case 5: running = false; break;
+                default: System.out.println("Invalid choice. Please pick 1-5.");
             }
         }
         System.out.println("\nThank you for using Buklat-Aklat. Goodbye!");
@@ -38,6 +47,22 @@ public class Main {
             else librarianSession((Librarian) user);
         } catch (LibraryException e) {
             System.out.println("Login failed: " + e.getMessage());
+        }
+    }
+
+    private static void studentSignUp() {
+        System.out.println("\n--- STUDENT SIGN UP ---");
+        try {
+            String name = readLine("Full name: ");
+            String id = readLine("Student ID: ");
+            String contact = readLine("Contact no.: ");
+            String yearProgram = readLine("Year level & program: ");
+            String username = readLine("Username: ");
+            String password = readLine("Password: ");
+            library.addStudent(id, name, contact, yearProgram, username, password);
+            System.out.println("Account created. You can now log in.");
+        } catch (LibraryException e) {
+            System.out.println("Sign up failed: " + e.getMessage());
         }
     }
 
@@ -157,12 +182,20 @@ public class Main {
             return Integer.parseInt(in.nextLine().trim());
         } catch (NumberFormatException e) {
             return -1;      // treated as an invalid menu choice
+        } catch (java.util.NoSuchElementException e) {
+            inputEnded = true;
+            return 4;
         }
     }
 
     private static String readLine(String prompt) {
         System.out.print(prompt);
-        return in.nextLine().trim();
+        try {
+            return in.nextLine().trim();
+        } catch (java.util.NoSuchElementException e) {
+            inputEnded = true;
+            return "";
+        }
     }
 
     // ---------- Sample data so the app can be tried immediately ----------
@@ -170,10 +203,6 @@ public class Main {
         try {
             library.registerLibrarian("Head Librarian", "09170000000", "admin", "admin123", true);
             library.addStudent("25-00001", "Juan Dela Cruz", "09171234567", "1st Year BSIT", "juan", "pass123");
-            library.addBook("B-001", "Noli Me Tangere", "Fiction");
-            library.addBook("B-002", "Introduction to Java", "Technology");
-            library.addBook("B-003", "Philippine History", "History");
-            library.addBook("B-004", "Discrete Mathematics", "Mathematics");
         } catch (LibraryException e) {
             System.out.println("Seed error: " + e.getMessage());
         }

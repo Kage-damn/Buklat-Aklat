@@ -21,9 +21,21 @@ public class BorrowRecord {
         this.isReturned = false;
     }
 
+    public BorrowRecord(String recordID, String bookID, String studentID,
+                        LocalDate borrowDate, LocalDate dueDate, boolean isReturned) {
+        this.recordID = recordID;
+        this.bookID = bookID;
+        this.studentID = studentID;
+        this.borrowDate = borrowDate;
+        this.returnDate = dueDate;
+        this.isReturned = isReturned;
+    }
+
     public String getRecordID()  { return recordID; }
     public String getBookID()    { return bookID; }
     public String getStudentID() { return studentID; }
+    public LocalDate getBorrowDate() { return borrowDate; }
+    public LocalDate getDueDate() { return returnDate; }
     public boolean isReturned()  { return isReturned; }
 
     public void markReturned() { this.isReturned = true; }

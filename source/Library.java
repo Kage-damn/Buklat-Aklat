@@ -19,6 +19,63 @@ public class Library {
     private int librarianCount;
     private int recordCount;
 
+    public Library() throws LibraryException {
+        seedBooks();
+    }
+
+    private void seedBooks() {
+        String[] titles = {
+            "Noli Me Tangere", "El Filibusterismo", "Florante at Laura", "Ibong Adarna",
+            "Biography of Jose Rizal", "Philippine History", "The Social Cancer", "Dekada '70",
+            "Mga Ibong Mandaragit", "Bayan at Lahi",
+            "Introduction to Java", "Java Programming", "Clean Code", "Design Patterns",
+            "Algorithms", "Data Structures", "Computer Networks", "Operating Systems",
+            "Database Systems", "Artificial Intelligence",
+            "Discrete Mathematics", "Calculus", "Linear Algebra", "Statistics",
+            "Geometry", "Physics", "General Chemistry", "Organic Chemistry",
+            "Biology", "Anatomy and Physiology",
+            "The Great Gatsby", "To Kill a Mockingbird", "1984", "Animal Farm",
+            "Pride and Prejudice", "Jane Eyre", "The Odyssey", "Hamlet",
+            "Macbeth", "Romeo and Juliet",
+            "The Hobbit", "The Lord of the Rings", "Harry Potter", "A Game of Thrones",
+            "The Chronicles of Narnia", "Charlie and the Chocolate Factory",
+            "Alice in Wonderland", "The Little Prince", "Peter Pan", "Treasure Island",
+            "And Then There Were None", "The Hound of the Baskervilles",
+            "Sherlock Holmes", "Murder on the Orient Express", "The Maltese Falcon",
+            "The Da Vinci Code", "Gone Girl", "The Girl with the Dragon Tattoo",
+            "The Silent Patient", "The Shining",
+            "The Art of War", "The Prince", "Meditations", "Republic",
+            "Nicomachean Ethics", "Beyond Good and Evil", "Critique of Pure Reason",
+            "The Republic", "Thus Spoke Zarathustra", "The Tao Te Ching",
+            "Sapiens", "Homo Deus", "A Brief History of Time", "Cosmos",
+            "A Short History of Nearly Everything", "The Origin of Species",
+            "Silent Spring", "The Selfish Gene", "The Structure of Scientific Revolutions",
+            "The Sixth Extinction",
+            "The 7 Habits of Highly Effective People", "Atomic Habits", "Deep Work",
+            "How to Win Friends and Influence People", "Think and Grow Rich",
+            "The Power of Habit", "Start With Why", "Good to Great",
+            "Rich Dad Poor Dad", "The Lean Startup",
+            "Learning to Be", "Effective Teaching", "Educational Psychology",
+            "Curriculum Development", "Assessment in Learning",
+            "Child Development", "Principles of Management",
+            "Entrepreneurship", "Business Communication", "Financial Accounting"
+        };
+        for (int i = 0; i < titles.length; i++) {
+            String category;
+            if (i < 10) category = "Philippine Literature";
+            else if (i < 20) category = "Technology";
+            else if (i < 30) category = "Science and Mathematics";
+            else if (i < 40) category = "Literature";
+            else if (i < 50) category = "Fiction";
+            else if (i < 60) category = "Mystery";
+            else if (i < 70) category = "Philosophy";
+            else if (i < 80) category = "Science";
+            else if (i < 90) category = "Personal Development";
+            else category = "Education";
+            books[bookCount++] = new Book(String.format("B-%03d", i + 1), titles[i], category);
+        }
+    }
+
     // ---------- Lookups ----------
     public Book findBook(String bookID) {
         for (int i = 0; i < bookCount; i++) {
@@ -93,7 +150,8 @@ public class Library {
         if (findBook(bookID) != null) {
             throw new LibraryException("A book with ID " + bookID + " already exists.");
         }
-        books[bookCount++] = new Book(bookID, title, category);
+        Book book = new Book(bookID, title, category);
+        books[bookCount++] = book;
     }
 
     public void removeBook(String bookID) throws LibraryException {
@@ -127,7 +185,8 @@ public class Library {
         if (isUsernameTaken(username)) {
             throw new LibraryException("That username is already taken.");
         }
-        students[studentCount++] = new Student(studentID, name, contact, yearProgram, username, password);
+        Student student = new Student(studentID, name, contact, yearProgram, username, password);
+        students[studentCount++] = student;
     }
 
     public Librarian registerLibrarian(String name, String contact, String username, String password,
