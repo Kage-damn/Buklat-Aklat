@@ -84,7 +84,7 @@ UML class diagram
 
 ### 7. UML class diagram
 
-![Core classes and selected members. Full-resolution diagram is included separately.](UML-Diagram.png)
+![Core classes and selected members. Full-resolution diagram is included separately.]([![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/kage-damn/buklat-aklat?utm_source=readme&utm_medium=badge))
 
 Student and Librarian inherit from User. Library stores arrays of books, students, librarians, and loan records. Student and Librarian delegate operations to Library. BorrowRecord links to Book and Student using string IDs, not object fields.
 
@@ -96,7 +96,6 @@ Output example, limitations, and team information
 
 ### 8. Sample program output
 
-![Actual stdout excerpt from the unchanged program, rendered as an image. Redirected input is not echoed. Dates vary by runtime clock.](../screenshots/02-student-borrow.png)
 
 ### 9. Known limitations
 
@@ -112,11 +111,11 @@ Correct the signup approval flow; hash passwords and strengthen authorization; a
 
 | Name / username | Role and actual contribution |
 | --- | --- |
-| [Member name] | [Role; specific files/features; real commit or PR link] |
-| [Member name] | [Role; specific files/features; real commit or PR link] |
-| [Member name] | [Role; specific files/features; real commit or PR link] |
+| De Juan. Eric Harvey | [Role; specific files/features; real commit or PR link] |
+| Bicua, Shawm Anthiny | [Role; specific files/features; real commit or PR link] |
+| Enojo, Aerhic Tyrone B.  | [Role; specific files/features; real commit or PR link] |
 
-Section: [Section] | Instructor: [Name] | Date: [Date]
-Repository: [Actual URL]. 
+Section: IT-2107 | Instructor: [Name] | Date: [Date]
+Repository: https://github.com/Kage-damn/Buklat-Aklat.git. 
 
 
