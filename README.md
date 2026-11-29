@@ -43,7 +43,6 @@ Buklat-Aklat/
 |   |-- BorrowRecord.java      # Loan dates and status
 |   |-- LibraryException.java  # Business-rule errors
 |   `-- Menu.java              # Greeting only
-|-- class/                     # Compiled Java class files
 |-- docs/                      # Documentation and UML
 |-- screenshots/               # Program output images
 `-- README.md
@@ -111,9 +110,9 @@ Correct the signup approval flow; hash passwords and strengthen authorization; a
 
 | Name / username | Role and actual contribution |
 | --- | --- |
-| De Juan. Eric Harvey | [Role; specific files/features; real commit or PR link] |
-| Bicua, Shawm Anthiny | [Role; specific files/features; real commit or PR link] |
-| Enojo, Aerhic Tyrone B.  | [Role; specific files/features; real commit or PR link] |
+| Bicua, Shawm Anthiny M. |Builds the Librarian features (adding and removing books, master list, account confirmation), adds exception handling, and tests the application for bugs and unnecessary code.|
+| De Juan, Harvey Eric F. |Sets up the project structure and lays the foundation of the application: the User, Student, Librarian, and Book classes with their attributes, plus the main menu and login flow.|
+| Enojo, Aerhic Tyrone B.  |Documents the progress of the application, manages the GitHub repository, and builds with the borrowing and returning features. Communicating to both members and subject instructor.|
 
 Section: IT-2107 | Instructor: [Name] | Date: [Date]
 Repository: https://github.com/Kage-damn/Buklat-Aklat.git. 
