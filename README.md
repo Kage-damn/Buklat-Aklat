@@ -83,7 +83,7 @@ UML class diagram
 
 ### 7. UML class diagram
 
-<img width="4360" height="5914" alt="diagram" src="https://github.com/user-attachments/assets/fd0d1e24-d767-466b-9877-b29aeaf5f9cb" />
+<img width="4360" height="5500" alt="diagram" src="https://github.com/user-attachments/assets/fd0d1e24-d767-466b-9877-b29aeaf5f9cb" />
 
 
 
