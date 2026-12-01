@@ -96,6 +96,12 @@ Supporting classes: Main controls the console workflow; LibraryException extends
 Output example, limitations, and team information
 
 ### 8. Sample program output
+<img width="216" height="237" alt="Screenshot 2026-12-02 034307" src="https://github.com/user-attachments/assets/f63c987a-d9c5-4742-b2ec-892f6885d6a5" />
+<img width="234" height="90" alt="Screenshot 2026-12-02 034236" src="https://github.com/user-attachments/assets/ce98234e-91a1-40d6-9d58-b61d64e6700d" />
+<img width="277" height="205" alt="Screenshot 2026-12-02 034117" src="https://github.com/user-attachments/assets/861b6325-8e53-4fc8-8e0c-780c98bc36aa" />
+<img width="218" height="239" alt="Screenshot 2026-12-02 034049" src="https://github.com/user-attachments/assets/c9da1993-5f46-4e13-8b85-e1dd29d8e444" />
+<img width="224" height="139" alt="Screenshot 2026-12-02 033916" src="https://github.com/user-attachments/assets/0e5a885d-aead-4673-a812-fa8597da7c59" />
+
 
 
 ### 9. Known limitations
